@@ -1,17 +1,19 @@
 # Can GitHub serve 10,000 Graffiti objects?
 
-A signed-out Chromium browser retrieved and SHA-256-verified all 10,000 synthetic binary objects in **46.03 seconds as individual raw files at concurrency 24** (118.92 seconds at concurrency 8), **4.02 seconds as 256 blocks**, and **2.03–2.31 seconds as one snapshot**. No HTTP 403 or 429 occurred in those runs. For 100 scattered objects in the same repository, individual files were slightly faster and used 36× less bandwidth than blocks.
+A signed-out Chromium browser retrieved and SHA-256-verified all 10,000 synthetic binary objects in **13.67 seconds as individual raw files at concurrency 512** (14.13 s at 128, 46.03 s at 24, and 118.92 s at 8), **4.02 seconds as 256 blocks**, and **2.03–2.31 seconds as one snapshot**. No HTTP 403 or 429 occurred in those runs. For 100 scattered objects in the same repository, individual files were slightly faster and used 36× less bandwidth than blocks.
 
 These are storage-only measurements from one network on December 10, 2026. They exclude inbox queries, DID resolution, decryption, Graffiti signature checks and rendering. This repository contains only generated benchmark data and experiment code. [Machine-readable results](bench/results.json) and [reproduction instructions](bench/README.md) are included.
 
 ## What the browser measured
 
-The fixture contains 5,000 values of 512 bytes, 3,000 of 2 KiB, 1,500 of 8 KiB and 500 of 30 KiB. Their contents and 16-byte keys are pseudorandom. The total payload is 36.352 MB. All MB figures below are decimal. The browser used a fresh profile, ordinary cross-origin fetch with credentials omitted, at most eight requests in flight except for the explicitly marked 24-request run, and no retries. The harness compared every returned value with a SHA-256 hash generated independently from the original fixture. The timer includes connection setup, body reads, unpacking and verification. It excludes browser startup and loading the local list of expected keys and hashes.
+The fixture contains 5,000 values of 512 bytes, 3,000 of 2 KiB, 1,500 of 8 KiB and 500 of 30 KiB. Their contents and 16-byte keys are pseudorandom. The total payload is 36.352 MB. All MB figures below are decimal. The browser used a fresh profile, ordinary cross-origin fetch with credentials omitted, eight concurrent requests for packed layouts and the stated concurrency for individual files, and no retries. The harness compared every returned value with a SHA-256 hash generated independently from the original fixture. The timer includes connection setup, body reads, unpacking and verification. It excludes browser startup and loading the local list of expected keys and hashes.
 
 | Same 10,000 values, one repository | HTTP requests | Response body MB | First verified value | All values verified |
 |---|---:|---:|---:|---:|
 | One raw file per key, concurrency 8 | 10,000 | 36.35 | 0.25 s | 118.92 s |
 | One raw file per key, concurrency 24 | 10,000 | 36.35 | 0.19 s | 46.03 s |
+| One raw file per key, concurrency 128 | 10,000 | 36.35 | 0.22 s | 14.13 s |
+| One raw file per key, concurrency 512 | 10,000 | 36.35 | 0.17 s | 13.67 s |
 | One manifest and 256 raw blocks | 257 | 36.56 | 0.38 s | 4.02 s |
 | One range index and 32 ranges within a snapshot | 33 | 36.53 | 0.61–0.66 s | 2.89–3.08 s |
 | One raw snapshot | 1 | 36.53 | 1.93–2.21 s | 2.03–2.31 s |
@@ -19,6 +21,12 @@ The fixture contains 5,000 values of 512 bytes, 3,000 of 2 KiB, 1,500 of 8 KiB a
 All transfers used HTTP/2. Every individual file GET and every block GET in the dense run reported an edge cache MISS. The index and ranges returned one HTTP 200 and 32 HTTP 206 responses. The range and whole-snapshot trials were repeated in reverse order on a second commit URL. Each range run had 28 reported CDN hits. Each whole-snapshot run reported a miss. The snapshot reader buffers the whole response, so its first-result time is specific to this reader. A streaming parser could emit earlier. The layouts used preselected commit URLs, so add the cost of discovering a current revision if your protocol requires that lookup.
 
 The individual runs averaged 84 and 217 verified objects per second at concurrency 8 and 24. All 10,000 responses at concurrency 24 were HTTP 200 and reported an edge MISS at a fresh commit URL. Increasing concurrency improved throughput by 2.58× in this test and can increase the risk of throttling. The 256 blocks saved a factor of 29.6 in elapsed time relative to loose files at concurrency 8 on this connection. The averages depend on value size, latency and bandwidth. At 100 Mbit/s, 10,000 values close to 32 KiB would require about 26 seconds of payload transfer alone.
+
+### What happens with no concurrency limit?
+
+Signed-out Chromium 151 launched all 10,000 individual fetches in 0.37 s, each from the same public repository. Only 1,350 values verified. The other 8,650 fetches failed with Chromium's `net::ERR_INSUFFICIENT_RESOURCES`. All promises settled in 2.65 s and no request returned HTTP 403 or 429. This run has no time to completion for the full dataset.
+
+At 128 pending fetches the full query finished in 14.13 s. At 512 it finished in 13.67 s. The first 1,000 verified in 1.97 s and 1.27 s respectively. Both runs used new browser profiles and different commit URLs for the same bytes. Both reported 10,000 HTTP 200s, 10,000 CDN misses, one HTTP/2 connection, and a peak of 100 overlapping successful transfers measured from send start to finished loading. This trace measures the tested connection. It does not establish a universal browser concurrency limit. The additional queue depth saved 0.46 s in one pair of trials.
 
 **Sparse reads change the answer.** A fresh browser requested the same 100 keys using both representations, each at a previously unused commit URL. Those 100 keys touched 86 blocks. Loose files took 1.53 s and 0.364 MB. The manifest plus 86 blocks took 1.67 s and 13.18 MB. All returned values passed the same checks and every GET in that pair reported an edge MISS. A third layout indexed every key and byte offset in 220 kB, then merged nearby requested byte ranges. Its 100-key lookup took 3.44 s, 87 requests and 0.585 MB including the index. It avoids the second copy of all object bodies and most of the overfetch, but did not beat loose files for latency.
 

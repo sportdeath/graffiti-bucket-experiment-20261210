@@ -38,6 +38,16 @@ For the arbitrary subset test outside a browser, run the following read-only com
 python3 git-pack.py "$ORACLE" 10000
 ```
 
+## Individual-file concurrency
+
+The follow-up uses one complete 10,000-key query per invocation. Pass `all` to issue every fetch immediately or a number for the maximum number of read-and-verify tasks outstanding. Chromium runs with its default networking behavior. There are no retries. An HTTP 403 or 429 cancels the outstanding query. The trace includes counts of browser network errors, verified milestones and overlapping completed HTTP transfers. The 180-second deadline did not trigger.
+
+```sh
+node chrome-concurrency.mjs "$ORACLE" 7613983f3f1ee4b5dd568deace808f6bde5fd58e all
+node chrome-concurrency.mjs "$ORACLE" 1c7a7fb49385130f707f109988f602f71e768ad7 128
+node chrome-concurrency.mjs "$ORACLE" cbd119dcdf2ef2dfcc4bf51dfbddfbc51f6b9918 512
+```
+
 ## Layouts
 
 * `objects/ab/<key>.bin` contains one value. The first key byte chooses the directory.

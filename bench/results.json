@@ -546,5 +546,132 @@
       "jsonResponseBytes": 590266,
       "points": 1
     }
+  },
+  "individualFileConcurrency": {
+    "uncapped": {
+      "ref": "7613983f3f1ee4b5dd568deace808f6bde5fd58e",
+      "concurrency": "all",
+      "browser": "151.0.7922.34",
+      "wanted": 10000,
+      "called": 10000,
+      "verified": 1350,
+      "bytes": 4876288,
+      "netErrors": 8650,
+      "lastIssuedMs": 371.59999990463257,
+      "lastVerifiedMs": 2645,
+      "verifiedAtMs": {
+        "1": 1196.7000000476837,
+        "100": 1217.2000000476837,
+        "1000": 2233
+      },
+      "seconds": 2.645,
+      "status": {
+        "200": 1350
+      },
+      "rateLimit": null,
+      "errors": {
+        "TypeError: Failed to fetch": 8650
+      },
+      "cdp": {
+        "requests": 10000,
+        "failures": {
+          "net::ERR_INSUFFICIENT_RESOURCES": 8650
+        },
+        "statuses": {
+          "200": 1350
+        },
+        "edge": {
+          "MISS": 1350
+        },
+        "protocol": {
+          "h2": 1350
+        },
+        "connections": 1,
+        "timedResponses": 1350,
+        "peakSendStartToFinish": 115
+      }
+    },
+    "limit128": {
+      "ref": "1c7a7fb49385130f707f109988f602f71e768ad7",
+      "concurrency": "128",
+      "browser": "151.0.7922.34",
+      "wanted": 10000,
+      "called": 10000,
+      "verified": 10000,
+      "bytes": 36352000,
+      "netErrors": 0,
+      "lastIssuedMs": 13639.600000143051,
+      "lastVerifiedMs": 14128.5,
+      "verifiedAtMs": {
+        "1": 218.40000009536743,
+        "100": 449.90000009536743,
+        "1000": 1973.6000001430511,
+        "5000": 7241.100000143051,
+        "10000": 14128.5
+      },
+      "seconds": 14.12860000014305,
+      "status": {
+        "200": 10000
+      },
+      "rateLimit": null,
+      "errors": {},
+      "cdp": {
+        "requests": 10000,
+        "failures": {},
+        "statuses": {
+          "200": 10000
+        },
+        "edge": {
+          "MISS": 10000
+        },
+        "protocol": {
+          "h2": 10000
+        },
+        "connections": 1,
+        "timedResponses": 10000,
+        "peakSendStartToFinish": 100
+      }
+    },
+    "limit512": {
+      "ref": "cbd119dcdf2ef2dfcc4bf51dfbddfbc51f6b9918",
+      "concurrency": "512",
+      "browser": "151.0.7922.34",
+      "wanted": 10000,
+      "called": 10000,
+      "verified": 10000,
+      "bytes": 36352000,
+      "netErrors": 0,
+      "lastIssuedMs": 12885.800000190735,
+      "lastVerifiedMs": 13671.200000047684,
+      "verifiedAtMs": {
+        "1": 170.10000014305115,
+        "100": 239.5,
+        "1000": 1265.5,
+        "5000": 6419,
+        "10000": 13671.200000047684
+      },
+      "seconds": 13.671200000047683,
+      "status": {
+        "200": 10000
+      },
+      "rateLimit": null,
+      "errors": {},
+      "cdp": {
+        "requests": 10000,
+        "failures": {},
+        "statuses": {
+          "200": 10000
+        },
+        "edge": {
+          "MISS": 10000
+        },
+        "protocol": {
+          "h2": 10000
+        },
+        "connections": 1,
+        "timedResponses": 10000,
+        "peakSendStartToFinish": 100
+      }
+    }
   }
 }
