@@ -1,3 +1,71 @@
-# Graffiti bucket experiment
+# Can GitHub serve 10,000 Graffiti objects?
 
-Disposable public benchmark. The 10,000 deterministic pseudorandom binary objects are synthetic. Both layouts contain the same bytes. Each of the 256 blocks contains a sequence of 16-byte keys, 2-byte big-endian lengths and byte values.
+A signed-out Chromium browser retrieved and SHA-256-verified all 10,000 synthetic binary objects in **46.03 seconds as individual raw files at concurrency 24** (118.92 seconds at concurrency 8), **4.02 seconds as 256 blocks**, and **2.03–2.31 seconds as one snapshot**. No HTTP 403 or 429 occurred in those runs. For 100 scattered objects in the same repository, individual files were slightly faster and used 36× less bandwidth than blocks.
+
+These are storage-only measurements from one network on December 10, 2026. They exclude inbox queries, DID resolution, decryption, Graffiti signature checks and rendering. This repository contains only generated benchmark data and experiment code. [Machine-readable results](bench/results.json) and [reproduction instructions](bench/README.md) are included.
+
+## What the browser measured
+
+The fixture contains 5,000 values of 512 bytes, 3,000 of 2 KiB, 1,500 of 8 KiB and 500 of 30 KiB. Their contents and 16-byte keys are pseudorandom. The total payload is 36.352 MB. All MB figures below are decimal. The browser used a fresh profile, ordinary cross-origin fetch with credentials omitted, at most eight requests in flight except for the explicitly marked 24-request run, and no retries. The harness compared every returned value with a SHA-256 hash generated independently from the original fixture. The timer includes connection setup, body reads, unpacking and verification. It excludes browser startup and loading the local list of expected keys and hashes.
+
+| Same 10,000 values, one repository | HTTP requests | Response body MB | First verified value | All values verified |
+|---|---:|---:|---:|---:|
+| One raw file per key, concurrency 8 | 10,000 | 36.35 | 0.25 s | 118.92 s |
+| One raw file per key, concurrency 24 | 10,000 | 36.35 | 0.19 s | 46.03 s |
+| One manifest and 256 raw blocks | 257 | 36.56 | 0.38 s | 4.02 s |
+| One range index and 32 ranges within a snapshot | 33 | 36.53 | 0.61–0.66 s | 2.89–3.08 s |
+| One raw snapshot | 1 | 36.53 | 1.93–2.21 s | 2.03–2.31 s |
+
+All transfers used HTTP/2. Every individual file GET and every block GET in the dense run reported an edge cache MISS. The index and ranges returned one HTTP 200 and 32 HTTP 206 responses. The range and whole-snapshot trials were repeated in reverse order on a second commit URL. Each range run had 28 reported CDN hits. Each whole-snapshot run reported a miss. The snapshot reader buffers the whole response, so its first-result time is specific to this reader. A streaming parser could emit earlier. The layouts used preselected commit URLs, so add the cost of discovering a current revision if your protocol requires that lookup.
+
+The individual runs averaged 84 and 217 verified objects per second at concurrency 8 and 24. All 10,000 responses at concurrency 24 were HTTP 200 and reported an edge MISS at a fresh commit URL. Increasing concurrency improved throughput by 2.58× in this test and can increase the risk of throttling. The 256 blocks saved a factor of 29.6 in elapsed time relative to loose files at concurrency 8 on this connection. The averages depend on value size, latency and bandwidth. At 100 Mbit/s, 10,000 values close to 32 KiB would require about 26 seconds of payload transfer alone.
+
+**Sparse reads change the answer.** A fresh browser requested the same 100 keys using both representations, each at a previously unused commit URL. Those 100 keys touched 86 blocks. Loose files took 1.53 s and 0.364 MB. The manifest plus 86 blocks took 1.67 s and 13.18 MB. All returned values passed the same checks and every GET in that pair reported an edge MISS. A third layout indexed every key and byte offset in 220 kB, then merged nearby requested byte ranges. Its 100-key lookup took 3.44 s, 87 requests and 0.585 MB including the index. It avoids the second copy of all object bodies and most of the overfetch, but did not beat loose files for latency.
+
+## Anonymous access, batching and rate limits
+
+| Mechanism | Observation | Implication |
+|---|---|---|
+| Raw file GET | 10,000 HTTP 200s on one public repository, no REST quota headers, CORS allowed | Works in a signed-out web app. GitHub explicitly applies limits to anonymous raw downloads and publishes no numeric allowance in its [rate-limit announcement](https://github.blog/changelog/2025-05-08-updated-rate-limits-for-unauthenticated-requests/). One successful run establishes no sustainable rate. |
+| REST blob GET | The anonymous response advertised a 60-request core limit | A per-key REST design fails this workload. The allowance is shared per originating IP across repositories. Ordinary authenticated users generally get 5,000 requests/hour. See [REST limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). |
+| REST recursive tree | One response returned all 10,000 expected paths, sizes and Git blob IDs in 0.57 s, 0.61 MB compressed, no truncation | Useful for membership or export at a known revision. It cannot supply missing value bytes. If another source supplies the candidate bytes, a client could hash and compare them against the actor's current tree. Handle [tree truncation](https://docs.github.com/en/rest/git/trees#get-a-tree). |
+| Git protocol v2 | One anonymous upload-pack POST with 10,000 known blob IDs fetched 36.51 MB in 4.87 s. Local pack indexing and independent checks brought it to 5.29 s | Arbitrary within-repo binary batches really work on a server or native client. The IDs must already be known or resolved from paths. The response had no CORS grant and a browser preflight got HTTP 405. A successful blob fetch alone also cannot prove current membership. See the [Git protocol](https://git-scm.com/docs/gitprotocol-v2). |
+| Repository archive | A public Julia registry archive with 14,983 small package records downloaded in 3.22 s. Scanning it and hashing the package records took another 1.52 s. This is a separate, highly compressible text fixture | One archive per repository, including unwanted files. The CORS header permitted only GitHub's render origin. Direct raw snapshot files worked from our browser origin. |
+| GraphQL | Anonymous call returned HTTP 403 and quota zero. One authenticated query read blob metadata from two different owners in one HTTP request. The text file had readable content. The 512-byte random binary file had `isBinary: true` and `text: null` | Aliases can combine owners for authenticated readers. They do not deliver arbitrary binary values via [Blob.text](https://docs.github.com/en/graphql/reference/git#blob). Storing base64 text changes that tradeoff but adds expansion and still requires authentication. |
+
+**Different owners.** Two sets of 128 distinct raw files, one from a single owner and the other split across two owners, both succeeded anonymously over one HTTP/2 connection per set. The runs took 6.50 and 6.48 seconds with a deliberate 20-starts-per-second cap. These times primarily reflect the cap. A separate sample queried 32 public Julia package repositories with 32 distinct owners in 0.735 s. Thirty-one package descriptors contained the expected registry UUID and one path returned 404. Each needed a separate GET. Neither HTTP connection reuse nor changing owners creates one cross-repo raw request. We did not measure a query spread across 10,000 real repositories.
+
+## Can GitHub batch one read per repository?
+
+Yes for an authenticated GraphQL caller that wants text or blob IDs. We tested real repositories using one aliased repository field per owner and one `object(expression: "HEAD:Project.toml")` selection per field. The same package UUIDs from a pinned registry were checked independently. For GraphQL we additionally recomputed the Git blob ID from each returned file.
+
+| Distinct owners, one path each | One authenticated GraphQL call | Anonymous raw GETs at concurrency 8 | Verified / absent |
+|---|---:|---:|---:|
+| 32 | 2.34 s | 0.735 s | 31 / 1 |
+| 128 | 9.26 s | 2.15 s | 125 / 3 |
+
+Both GraphQL requests reported one primary rate-limit point. The 128-owner raw sample reported 31 edge hits and 97 misses. The 32-owner sample was all misses. These are single trials of small text files using the GitHub CLI for GraphQL and Node HTTP/2 for raw reads. The results do not predict a reliable 10,000-owner latency. GitHub also imposes [GraphQL resource, time and secondary limits](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api).
+
+For the binary workaround we published 128 base64 text files and fetched them, plus a second owner's text file, in **one authenticated GraphQL request**. It took 5.88 s including decoding and SHA-256 verification. The 440,320 bytes of original payload produced 590,266 bytes of decoded JSON response. The 128 encoded files resided in a single repo. These two tests establish the cross-owner and binary-encoding properties separately.
+
+For a cold query across thousands of independent repos, the practical choices are bounded parallel raw reads with progressive delivery, or moving verification work ahead of the query. An optional relay can cache bytes and track the current key-to-digest mappings for participating repos using GitHub change notifications plus reconciliation. End users can then query the relay without GitHub credentials. This introduces a trust or freshness decision. An alternative would have writers publish signed, expiring membership proofs alongside the cached payloads. That defines a bounded stale interval after deletion. If each independent repo must attest its state at query time, batching the client-to-relay hop cannot eliminate all the upstream work.
+
+## Writes, refresh and privacy
+
+* The first authenticated Git push published all 10,000 files and their 256 duplicate block representations in 7.57 s. The raw snapshot and its range index were added in a second 6.28 s push. These timings are for pushes and exclude local file generation and committing.
+* A browser-compatible GitHub GraphQL mutation, exercised through the authenticated CLI, added 64 independent 2 KiB binary files in one commit in 2.20 s. A second mutation deleted all 64 in 2.15 s. Each supplied the expected branch head. This makes it possible to flush buffered writes atomically within one repo. Concurrent writers need to handle head conflicts. GitHub [recommends at most six pushes per minute per repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits).
+* We warmed a branch URL, deleted its file, and read it again. The ordinary branch request returned 404. The following request with a `Cache-Control: no-cache` header returned the original bytes with HTTP 200 and an edge HIT. The old pinned commit returned 200 and the new pinned commit returned 404. Raw successes advertised `max-age=300`. This is an observed inconsistency, not a fixed delay or an assertion that the header caused it. Distinguish byte integrity from proof that a key still exists at the actor's current revision.
+* An anonymous reader can list a public Git tree and discover keys. Plaintext block headers are also enumerable. Old commits retain removed bytes. A token-gated `export`, secret random keys and physical erasure cannot be assumed on a public repository. Encrypt private values before publishing, and decide separately whether metadata disclosure and retrievable history are acceptable.
+
+## What to borrow from Mavo
+
+[Mavo's GitHub backend](https://github.com/mavoweb/mavo/blob/main/src/backend.github.js) defaults to a serialized file per app and uses a raw GET with a timestamp for ordinary logged-out reads. It saves via the authenticated repository Contents API and supplies the existing file SHA on update. Its upload helper can return a Pages URL or fall back to a jsDelivr URL. Gathering records into one file is the useful precedent for small buckets. For content-addressed blocks, stable URLs preserve cache reuse. A fresh timestamp on every immutable read would discard that benefit.
+
+## Suggested Graffiti adapter
+
+1. **Keep the per-key interface.** Group outstanding `get` calls by repository and requested key prefix. Share in-flight block reads, satisfy each caller separately and verify each returned value. Cap both the transport unit and the individual value before accepting it.
+2. **Adapt the unit to the query.** Small public buckets can fit in one snapshot. Large buckets can split by storage-key prefix, with a small versioned manifest mapping each prefix to an immutable block. In this fixture the 256 blocks held about 39 objects each, averaging 143 kB and ranging from 46 to 260 kB. Split a growing prefix further. Choose a block if enough requested or cached keys share it. For sparse selections, loose files or an exact byte range from a trusted offset index save bandwidth. Keeping both loose and packed copies has an explicit storage and write cost.
+3. **Budget one independent source of current state per repository.** Ten thousand keys from one author can share a snapshot. One key from each of 10,000 independent repositories still has 10,000 origins of authority even though all their raw URLs share a host. To reduce client round trips across repositories, use an optional relay or a materialized aggregate. It needs an explicit way to verify each actor's current membership and freshness. A signature or a pinned old revision alone does not prevent replay.
+4. **Make freshness a product choice.** Immutable blocks are excellent for payload caching. A mutable manifest controls membership and deletion. For a strict refresh, resolve a suitably fresh authoritative revision first and read against it. One anonymous REST head lookup per repo can itself exhaust the quota in a many-actor query. If temporary staleness or public history is unacceptable, keep the existing bucket for that use case.
+
+GitHub's own [repository guidance](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits) recommends storing programmatically generated files in object storage. These measurements support an optional public, read-heavy adapter. They do not establish GitHub as a general-purpose high-throughput backend.

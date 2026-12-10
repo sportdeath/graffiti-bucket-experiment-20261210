@@ -1,0 +1,550 @@
+{
+  "date": "2026-12-10",
+  "payloadBytes": 36352000,
+  "sizes": {
+    "512": 5000,
+    "2048": 3000,
+    "8192": 1500,
+    "30720": 500
+  },
+  "browser": {
+    "chrome-loose": {
+      "mode": "loose",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36352000,
+      "nget": 10000,
+      "firstMs": 248.09999990463257,
+      "seconds": 118.92489999985695,
+      "responseStatus": {
+        "200": 10000
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "1851ccbf412a16c1b73bb01a16cba99b14baeb66",
+      "cdpStatus": {
+        "200": 10000
+      },
+      "edgeCache": {
+        "MISS": 10000
+      },
+      "protocol": {
+        "h2": 10000
+      }
+    },
+    "chrome-blocks": {
+      "mode": "blocks",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36556792,
+      "nget": 257,
+      "firstMs": 381.2999999523163,
+      "seconds": 4.017400000095368,
+      "responseStatus": {
+        "200": 257
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "1851ccbf412a16c1b73bb01a16cba99b14baeb66",
+      "cdpStatus": {
+        "200": 257
+      },
+      "edgeCache": {
+        "MISS": 257
+      },
+      "protocol": {
+        "h2": 257
+      }
+    },
+    "chrome-snapshot": {
+      "mode": "snapshot",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36532000,
+      "nget": 1,
+      "firstMs": 2213.100000143051,
+      "seconds": 2.308200000047684,
+      "responseStatus": {
+        "200": 1
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "18ed1f48ebc7b2d9e16e64657562a2979c071c03",
+      "cdpStatus": {
+        "200": 1
+      },
+      "edgeCache": {
+        "MISS": 1
+      },
+      "protocol": {
+        "h2": 1
+      }
+    },
+    "chrome-ranges": {
+      "mode": "ranges",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36534762,
+      "nget": 33,
+      "firstMs": 611,
+      "seconds": 2.8945,
+      "responseStatus": {
+        "200": 1,
+        "206": 32
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "18ed1f48ebc7b2d9e16e64657562a2979c071c03",
+      "cdpStatus": {
+        "200": 1,
+        "206": 32
+      },
+      "edgeCache": {
+        "MISS": 5,
+        "HIT": 28
+      },
+      "protocol": {
+        "h2": 33
+      }
+    },
+    "chrome-ranges-first": {
+      "mode": "ranges",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36534762,
+      "nget": 33,
+      "firstMs": 656.5,
+      "seconds": 3.0836999998092653,
+      "responseStatus": {
+        "200": 1,
+        "206": 32
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "cbd119dcdf2ef2dfcc4bf51dfbddfbc51f6b9918",
+      "cdpStatus": {
+        "200": 1,
+        "206": 32
+      },
+      "edgeCache": {
+        "MISS": 5,
+        "HIT": 28
+      },
+      "protocol": {
+        "h2": 33
+      }
+    },
+    "chrome-snapshot-second": {
+      "mode": "snapshot",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36532000,
+      "nget": 1,
+      "firstMs": 1934.7000000476837,
+      "seconds": 2.032700000047684,
+      "responseStatus": {
+        "200": 1
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "cbd119dcdf2ef2dfcc4bf51dfbddfbc51f6b9918",
+      "cdpStatus": {
+        "200": 1
+      },
+      "edgeCache": {
+        "MISS": 1
+      },
+      "protocol": {
+        "h2": 1
+      }
+    },
+    "sparse-loose": {
+      "mode": "loose",
+      "wanted": 100,
+      "ok": 100,
+      "bytes": 363520,
+      "nget": 100,
+      "firstMs": 248.89999985694885,
+      "seconds": 1.525699999809265,
+      "responseStatus": {
+        "200": 100
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "fcd199426276b368398d0d35c1c6dad7faaf9830",
+      "cdpStatus": {
+        "200": 100
+      },
+      "edgeCache": {
+        "MISS": 100
+      },
+      "protocol": {
+        "h2": 100
+      }
+    },
+    "sparse-blocks": {
+      "mode": "blocks",
+      "wanted": 100,
+      "ok": 100,
+      "bytes": 13182576,
+      "nget": 87,
+      "firstMs": 305.39999985694885,
+      "seconds": 1.6682000000476838,
+      "responseStatus": {
+        "200": 87
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "fcd199426276b368398d0d35c1c6dad7faaf9830",
+      "cdpStatus": {
+        "200": 87
+      },
+      "edgeCache": {
+        "MISS": 87
+      },
+      "protocol": {
+        "h2": 87
+      }
+    },
+    "sparse-indexed": {
+      "mode": "indexed",
+      "wanted": 100,
+      "ok": 100,
+      "bytes": 585320,
+      "nget": 87,
+      "firstMs": 581.7000000476837,
+      "seconds": 3.4407999999523162,
+      "responseStatus": {
+        "200": 1,
+        "206": 86
+      },
+      "errors": [],
+      "concurrency": 8,
+      "minStartGapMs": 0,
+      "ref": "1c7a7fb49385130f707f109988f602f71e768ad7",
+      "cdpStatus": {
+        "200": 1,
+        "206": 86
+      },
+      "edgeCache": {
+        "MISS": 5,
+        "HIT": 82
+      },
+      "protocol": {
+        "h2": 87
+      }
+    },
+    "chrome-loose24": {
+      "mode": "loose",
+      "wanted": 10000,
+      "ok": 10000,
+      "bytes": 36352000,
+      "nget": 10000,
+      "firstMs": 187.79999995231628,
+      "seconds": 46.028700000047685,
+      "responseStatus": {
+        "200": 10000
+      },
+      "errors": [],
+      "concurrency": 24,
+      "minStartGapMs": 0,
+      "ref": "d2670e990fecec2fc645b4b07372e6270a9a2352",
+      "cdpStatus": {
+        "200": 10000
+      },
+      "edgeCache": {
+        "MISS": 10000
+      },
+      "protocol": {
+        "h2": 10000
+      }
+    }
+  },
+  "publicRawSamples": {
+    "raw-public-same": {
+      "concurrency": 8,
+      "minStartGapMs": 50,
+      "wanted": 128,
+      "ok": 128,
+      "seconds": 6.504925917,
+      "bytes": 17028,
+      "firstMs": 213.00662499999999,
+      "p50Ms": 97.45758299999989,
+      "p95Ms": 173.35375,
+      "statuses": {
+        "200": 128
+      },
+      "caches": {
+        "MISS": 128
+      },
+      "headers": {
+        "cache-control": "max-age=300",
+        "access-control-allow-origin": "*",
+        "accept-ranges": "bytes",
+        "x-ratelimit-remaining": null,
+        "x-served-by": "cache-iad-kiad7000037-IAD"
+      },
+      "errors": []
+    },
+    "raw-public-mixed": {
+      "concurrency": 8,
+      "minStartGapMs": 50,
+      "wanted": 128,
+      "ok": 128,
+      "seconds": 6.4753796249999995,
+      "bytes": 67920,
+      "firstMs": 144.057208,
+      "p50Ms": 101.17483399999946,
+      "p95Ms": 177.1836659999999,
+      "statuses": {
+        "200": 128
+      },
+      "caches": {
+        "MISS": 128
+      },
+      "headers": {
+        "cache-control": "max-age=300",
+        "access-control-allow-origin": "*",
+        "accept-ranges": "bytes",
+        "x-ratelimit-remaining": null,
+        "x-served-by": "cache-iad-kcgs7200029-IAD"
+      },
+      "errors": []
+    },
+    "raw-many-owners": {
+      "owners": 32,
+      "requests": 32,
+      "verifiedUUIDs": 31,
+      "bytes": 23002,
+      "seconds": 0.734960958,
+      "statuses": {
+        "200": 31,
+        "404": 1
+      },
+      "caches": {
+        "MISS": 32
+      },
+      "mismatches": [
+        {
+          "repo": "byhill/PellsEquation.jl",
+          "status": 404
+        }
+      ],
+      "failures": []
+    }
+  },
+  "anonymousGitPacks": {
+    "public-pack": {
+      "repo": "JuliaRegistries/General",
+      "requested": 10000,
+      "uniqueOids": 10000,
+      "logicalBytes": 1314338,
+      "responseBytes": 1216546,
+      "requestBytes": 500051,
+      "verified": 10000,
+      "totalSeconds": 1.9901970841456205,
+      "downloadSeconds": 1.819198,
+      "firstByteSeconds": 0.484326
+    },
+    "synthetic-pack": {
+      "repo": "sportdeath/graffiti-bucket-experiment-20261210",
+      "requested": 10000,
+      "uniqueOids": 10000,
+      "logicalBytes": 36352000,
+      "responseBytes": 36508284,
+      "requestBytes": 500051,
+      "verified": 10000,
+      "totalSeconds": 5.286816040985286,
+      "downloadSeconds": 4.868913,
+      "firstByteSeconds": 0.318743
+    }
+  },
+  "gitTree": {
+    "verifiedPathsSizesOids": 10000,
+    "entries": 10516,
+    "truncated": false,
+    "transferBytes": 608114,
+    "decodedBytes": 3595575,
+    "seconds": 0.5684
+  },
+  "publicArchives": {
+    "JuliaRegistries/General": {
+      "commit": "5cdd86bc19595051f491c4eecc480616739a0587",
+      "bytes": 12476283,
+      "seconds": 3.22062,
+      "eligiblePackageFiles": 14983,
+      "scanSeconds": 1.522
+    },
+    "github/gitignore": {
+      "commit": "34e7fdd2349595fbbdfa2fb4958a1bd2fb0d9303",
+      "bytes": 77849,
+      "seconds": 0.372314,
+      "eligibleGitignoreFiles": 313,
+      "scanSeconds": 0.008
+    }
+  },
+  "graphqlReadAcrossOwners": {
+    "binary": {
+      "byteSize": 512,
+      "isBinary": true,
+      "text": null
+    },
+    "points": 1,
+    "textBytes": 588
+  },
+  "initialGitPushSeconds": 7.57,
+  "snapshotGitPushSeconds": 6.28,
+  "apiWriteAndDelete": [
+    {
+      "operation": "Add 64 synthetic files in one API write",
+      "files": 64,
+      "jsonBytes": 179157,
+      "seconds": 2.203651666874066,
+      "commit": "cbd119dcdf2ef2dfcc4bf51dfbddfbc51f6b9918"
+    },
+    {
+      "read": "main",
+      "path": "write-probe/fb1a40f59953-00.bin",
+      "noCache": false,
+      "status": 200,
+      "original": true,
+      "seconds": 0.22592558292672038,
+      "headers": [
+        "cache-control: max-age=300",
+        "x-cache: MISS"
+      ]
+    },
+    {
+      "operation": "Delete the 64 synthetic API write probes",
+      "files": 64,
+      "jsonBytes": 3286,
+      "seconds": 2.1541527090594172,
+      "commit": "fcd199426276b368398d0d35c1c6dad7faaf9830"
+    },
+    {
+      "read": "main",
+      "path": "write-probe/fb1a40f59953-00.bin",
+      "noCache": false,
+      "status": 404,
+      "original": false,
+      "seconds": 0.12856687512248755,
+      "headers": [
+        "x-cache: MISS"
+      ]
+    },
+    {
+      "read": "main",
+      "path": "write-probe/fb1a40f59953-00.bin",
+      "noCache": true,
+      "status": 200,
+      "original": true,
+      "seconds": 0.10135837481357157,
+      "headers": [
+        "cache-control: max-age=300",
+        "x-cache: HIT"
+      ]
+    },
+    {
+      "read": "fcd199426276b368398d0d35c1c6dad7faaf9830",
+      "path": "write-probe/fb1a40f59953-00.bin",
+      "noCache": false,
+      "status": 404,
+      "original": false,
+      "seconds": 0.12534966692328453,
+      "headers": [
+        "x-cache: MISS"
+      ]
+    },
+    {
+      "read": "cbd119dcdf2ef2dfcc4bf51dfbddfbc51f6b9918",
+      "path": "write-probe/fb1a40f59953-00.bin",
+      "noCache": false,
+      "status": 200,
+      "original": true,
+      "seconds": 0.228009375045076,
+      "headers": [
+        "cache-control: max-age=300",
+        "x-cache: MISS"
+      ]
+    }
+  ],
+  "crossOwnerBatchTests": {
+    "graphql-owners32": {
+      "requests": 1,
+      "owners": 32,
+      "seconds": 2.3441490409895778,
+      "verifiedFileBodies": 31,
+      "bodyBytes": 22988,
+      "missingOrMismatched": [
+        "byhill/PellsEquation.jl"
+      ],
+      "errors": [],
+      "reportedCost": 1,
+      "requestBytes": 4425,
+      "jsonResponseBytes": 27957
+    },
+    "graphql-owners128": {
+      "requests": 1,
+      "owners": 128,
+      "seconds": 9.25534174987115,
+      "verifiedFileBodies": 125,
+      "bodyBytes": 111805,
+      "missingOrMismatched": [
+        "byhill/PellsEquation.jl",
+        "fadihamad94/CATrustRegionMethod.jl",
+        "deltaeecs/MoM_Visualizing.jl"
+      ],
+      "errors": [],
+      "reportedCost": 1,
+      "requestBytes": 17668,
+      "jsonResponseBytes": 133528
+    },
+    "raw-owners128": {
+      "owners": 128,
+      "requests": 128,
+      "verifiedUUIDs": 125,
+      "bytes": 111829,
+      "seconds": 2.1528835409999996,
+      "statuses": {
+        "200": 125,
+        "404": 3
+      },
+      "caches": {
+        "HIT": 31,
+        "MISS": 97
+      },
+      "mismatches": [
+        {
+          "repo": "byhill/PellsEquation.jl",
+          "status": 404
+        },
+        {
+          "repo": "fadihamad94/CATrustRegionMethod.jl",
+          "status": 404
+        },
+        {
+          "repo": "deltaeecs/MoM_Visualizing.jl",
+          "status": 404
+        }
+      ],
+      "failures": []
+    },
+    "graphql-encoded": {
+      "seconds": 5.87566770799458,
+      "requests": 1,
+      "repos": 2,
+      "verified": 128,
+      "payloadBytes": 440320,
+      "jsonResponseBytes": 590266,
+      "points": 1
+    }
+  }
+}

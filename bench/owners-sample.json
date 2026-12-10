@@ -1,0 +1,130 @@
+[
+  {
+    "repo": "JuliaGeodynamics/InteractiveGeodynamics.jl",
+    "uuid": "3ccad509-8039-4f04-ad0e-35c379e37327"
+  },
+  {
+    "repo": "kalmarek/Groups.jl",
+    "uuid": "5d8bd718-bd84-11e8-3b40-ad14f4a32557"
+  },
+  {
+    "repo": "JuliaData/Tables.jl",
+    "uuid": "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
+  },
+  {
+    "repo": "JuliaDynamics/ARFIMA.jl",
+    "uuid": "9d0fb3db-ba49-4108-bc86-650b3813b6d5"
+  },
+  {
+    "repo": "kamesy/FastLevenbergMarquardt.jl",
+    "uuid": "7a0df574-e128-4d35-8cbd-3d84502bf7ce"
+  },
+  {
+    "repo": "JuliaMolSim/LOBPCGEigensolver.jl",
+    "uuid": "87a0849e-8492-4fcc-8734-ba6a5d902784"
+  },
+  {
+    "repo": "timholy/PositiveFactorizations.jl",
+    "uuid": "85a6dd25-e78a-55b7-8502-1745935b8125"
+  },
+  {
+    "repo": "smillerc/BlockHaloArrays.jl",
+    "uuid": "8029ca6b-11ad-4a59-88a2-2e6eee4ef8a2"
+  },
+  {
+    "repo": "JuliaNeuroscience/NeuroCore.jl",
+    "uuid": "d459d6fe-e785-4cae-bf87-14a4152982ff"
+  },
+  {
+    "repo": "JuliaBinaryWrappers/SOLAR_jll.jl",
+    "uuid": "9ace170a-bc31-55e8-8cff-70366ba5762e"
+  },
+  {
+    "repo": "slimgroup/SlimOptim.jl",
+    "uuid": "e4c7bc62-5b23-4522-a1b9-71c2be45f1df"
+  },
+  {
+    "repo": "gcalderone/ReusePatterns.jl",
+    "uuid": "a39b5e78-89b5-562b-97d8-70689129df0c"
+  },
+  {
+    "repo": "MineralsCloud/LinearElasticity.jl",
+    "uuid": "8b390c8a-e41e-419b-b3a5-595c9a4d2b26"
+  },
+  {
+    "repo": "tk3369/QuandlAccess.jl",
+    "uuid": "9828b13b-9cf9-4ed3-a262-66ff2e7f23f2"
+  },
+  {
+    "repo": "JuliaImages/ImageBinarization.jl",
+    "uuid": "cbc4b850-ae4b-5111-9e64-df94c024a13d"
+  },
+  {
+    "repo": "JuliaDatabases/LibPQ.jl",
+    "uuid": "194296ae-ab2e-5f79-8cd4-7183a0a5a0d1"
+  },
+  {
+    "repo": "tkf/StaticStorages.jl",
+    "uuid": "ee8d4ff6-3960-4079-a45c-572c714b7398"
+  },
+  {
+    "repo": "azurefx/CUnion.jl",
+    "uuid": "b3112209-c893-4b67-8da0-8b75de967030"
+  },
+  {
+    "repo": "eschnett/TestAbstractTypes.jl",
+    "uuid": "eeddca60-27f6-4483-8676-7b6aefcc60ae"
+  },
+  {
+    "repo": "thofma/Tryparse.jl",
+    "uuid": "7b412df5-33c1-4334-b65f-95ccdd546b1c"
+  },
+  {
+    "repo": "IBM/AutoMLPipeline.jl",
+    "uuid": "08437348-eef5-4817-bc1b-d4e9459680d6"
+  },
+  {
+    "repo": "GenieFramework/GenieDeployHeroku.jl",
+    "uuid": "d62f8624-c4cb-45ae-bb33-459cd4441fb8"
+  },
+  {
+    "repo": "byhill/PellsEquation.jl",
+    "uuid": "b53f056f-43f6-4734-8d94-3aedffe6e4fb"
+  },
+  {
+    "repo": "everval/LongMemory.jl",
+    "uuid": "f5f8e4a8-cb56-40ea-a13e-090cc212d358"
+  },
+  {
+    "repo": "ChevronETC/TeaSeis.jl",
+    "uuid": "db5f7d96-a200-5343-9fc6-a259b42289b2"
+  },
+  {
+    "repo": "JuliaArrays/CustomUnitRanges.jl",
+    "uuid": "dc8bdbbb-1ca9-579f-8c36-e416f6a65cce"
+  },
+  {
+    "repo": "cclib/Cclib.jl",
+    "uuid": "6bf0c929-756b-4df7-ab0b-d621f7ebeba1"
+  },
+  {
+    "repo": "mofeing/DocumenterDocset.jl",
+    "uuid": "6c6aa8a8-7996-49c7-bb42-8bcee6cacab7"
+  },
+  {
+    "repo": "ModiaSim/ModiaPlot_CairoMakie.jl",
+    "uuid": "9f8f4483-481e-4903-91bb-7ade42e914e0"
+  },
+  {
+    "repo": "lnicastro/GModelFitViewer.jl",
+    "uuid": "5d93b50e-5cc7-4feb-a740-ec85257caa01"
+  },
+  {
+    "repo": "PetrKryslUCSD/Sparspak.jl",
+    "uuid": "e56a9233-b9d6-4f03-8d0f-1825330902ac"
+  },
+  {
+    "repo": "infiniteopt/DisjunctiveProgramming.jl",
+    "uuid": "0d27d021-0159-4c7d-b4a7-9ccb5d9366cf"
+  }
+]
