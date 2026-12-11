@@ -65,6 +65,21 @@ For a cold query across thousands of independent repos, the practical choices ar
 * We warmed a branch URL, deleted its file, and read it again. The ordinary branch request returned 404. The following request with a `Cache-Control: no-cache` header returned the original bytes with HTTP 200 and an edge HIT. The old pinned commit returned 200 and the new pinned commit returned 404. Raw successes advertised `max-age=300`. This is an observed inconsistency, not a fixed delay or an assertion that the header caused it. Distinguish byte integrity from proof that a key still exists at the actor's current revision.
 * An anonymous reader can list a public Git tree and discover keys. Plaintext block headers are also enumerable. Old commits retain removed bytes. A token-gated `export`, secret random keys and physical erasure cannot be assumed on a public repository. Encrypt private values before publishing, and decide separately whether metadata disclosure and retrievable history are acceptable.
 
+## jsDelivr versus GitHub raw
+
+On December 11, signed-out Chromium 151 fetched the same 10,000 individual binary files through both hosts at 128 concurrent reads. All four complete runs verified the SHA-256 of every file on the first pass, totaling 36.352 MB per run. Each run started with a fresh browser profile on the same network. The dedicated [fixture revision](https://github.com/sportdeath/graffiti-bucket-experiment-20261210/tree/65e7dd0572c752a8a6fb2527bba3212bb0c4e694) contains the exact Git blob IDs used in the original experiment.
+
+| CDN and cache state | First 1,000 verified | All 10,000 verified | Negotiated protocol |
+|---|---:|---:|---|
+| GitHub raw, 10,000 misses | 1.71 s | 15.92 s | 10,000 HTTP/2 |
+| jsDelivr, 9,615 double misses | 3.38 s | 52.91 s | 9,871 HTTP/3, 129 HTTP/2 |
+| jsDelivr, immediate repeat | 0.74 s | 5.68 s | 9,865 HTTP/3, 135 HTTP/2 |
+| GitHub raw, repeat | 0.68 s | 5.85 s | 10,000 HTTP/2 |
+
+Every jsDelivr response advertised HTTP/3 with an `Alt-Svc` header. Chromium negotiated the protocol with its defaults. jsDelivr used two connections in each full run and GitHub raw used one. On the jsDelivr repeat all 10,000 responses carried `X-Cache: MISS, HIT`. GitHub raw reported `HIT` on all 10,000 repeat responses. The 0.17 s difference between those two single runs is small relative to the change after filling the caches. These timings measure the entire CDN read path and local verification together.
+
+The original repository revision included several extra copies of the data. During an initial trial jsDelivr returned HTTP 403 with a message identifying its 50 MB package limit, after 567 objects verified. We published a separate revision containing just the loose files and a README. An initial probe of that revision verified 259 objects before a transient HTTP 404 reported that the commit could not be fetched. The exact file subsequently returned HTTP 200. Those probes account for some previously accessed jsDelivr URLs. In the first complete run, 385 responses reported a hit at one cache layer and 9,615 reported misses at both. The harness stopped on 403/429. Its optional retry for transient errors was unused in the complete runs. The [raw measurements](bench/results.json) include both probes.
+
 ## What to borrow from Mavo
 
 [Mavo's GitHub backend](https://github.com/mavoweb/mavo/blob/main/src/backend.github.js) defaults to a serialized file per app and uses a raw GET with a timestamp for ordinary logged-out reads. It saves via the authenticated repository Contents API and supplies the existing file SHA on update. Its upload helper can return a Pages URL or fall back to a jsDelivr URL. Gathering records into one file is the useful precedent for small buckets. For content-addressed blocks, stable URLs preserve cache reuse. A fresh timestamp on every immutable read would discard that benefit.

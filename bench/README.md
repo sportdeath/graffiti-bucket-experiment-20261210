@@ -89,3 +89,15 @@ node many-owners.mjs "$WORK/owners128.json"
 ## Write test
 
 `write-probe.py` is the only benchmark script that changes GitHub. It is separate from all read tests and requires an authenticated CLI with write access. It accepts only this disposable repository and an explicit write flag. It makes a compare-and-swap commit adding 64 new random 2 KiB files, warms one public branch URL, commits their deletion, and probes both revisions. Deleted test bytes remain in Git history.
+
+## Comparing jsDelivr with GitHub raw
+
+Generate the oracle as above. Use the individual-file revision to keep the total payload within the package limit. Run each line once for a first visit. Run the two lines in reverse order for a repeat visit with CDN caches populated. Each invocation creates its own signed-out Chromium profile. The protocol counts come from each response's Chrome DevTools Protocol record.
+
+```sh
+REF=65e7dd0572c752a8a6fb2527bba3212bb0c4e694
+node cdn-compare.mjs "$ORACLE" raw "$REF" 10000 128
+node cdn-compare.mjs "$ORACLE" jsdelivr "$REF" 10000 128 retry-transient
+```
+
+The first file is checked before the remaining requests begin. The reader hashes each value and records completion milestones. By default it stops on the first failure. With `retry-transient`, isolated HTTP 404 and server-error responses are recorded for one retry after the first pass. HTTP 403 or 429 cancels the query in either mode.

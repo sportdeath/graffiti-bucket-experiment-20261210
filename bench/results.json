@@ -673,5 +673,273 @@
         "peakSendStartToFinish": 100
       }
     }
+  },
+  "jsDelivrComparison20261211": {
+    "githubFirst": {
+      "host": "raw",
+      "ref": "65e7dd0572c752a8a6fb2527bba3212bb0c4e694",
+      "count": 10000,
+      "concurrency": 128,
+      "browser": "151.0.7922.34",
+      "issued": 10000,
+      "verified": 10000,
+      "bytes": 36352000,
+      "seconds": 15.923400000095368,
+      "milestonesMs": {
+        "1": 226.90000009536743,
+        "100": 432.90000009536743,
+        "1000": 1710.9000000953674,
+        "5000": 7291.700000047684,
+        "10000": 15923.400000095367
+      },
+      "firstError": null,
+      "protocols": {
+        "h2": 10000
+      },
+      "statuses": {
+        "200": 10000
+      },
+      "headers": {
+        "x-cache": {
+          "MISS": 10000
+        },
+        "access-control-allow-origin": {
+          "*": 10000
+        }
+      },
+      "connections": 1,
+      "failures": {}
+    },
+    "jsDelivrFirstComplete": {
+      "host": "jsdelivr",
+      "ref": "65e7dd0572c752a8a6fb2527bba3212bb0c4e694",
+      "count": 10000,
+      "concurrency": 128,
+      "policy": "retry-transient",
+      "browser": "151.0.7922.34",
+      "firstPass": {
+        "seconds": 52.90660000014305,
+        "verified": 10000,
+        "transientStatusCounts": {}
+      },
+      "retries": 0,
+      "issued": 10000,
+      "verified": 10000,
+      "bytes": 36352000,
+      "seconds": 52.90690000009537,
+      "milestonesMs": {
+        "1": 243,
+        "100": 351.2000000476837,
+        "1000": 3382.7000000476837,
+        "5000": 24022.10000014305,
+        "10000": 52906.60000014305
+      },
+      "firstError": null,
+      "protocols": {
+        "h2": 129,
+        "h3": 9871
+      },
+      "statuses": {
+        "200": 10000
+      },
+      "headers": {
+        "alt-svc": {
+          "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400": 10000
+        },
+        "x-cache": {
+          "MISS, HIT": 385,
+          "MISS, MISS": 9615
+        },
+        "x-jsd-version-type": {
+          "commit": 10000
+        },
+        "access-control-allow-origin": {
+          "*": 10000
+        }
+      },
+      "connections": 2,
+      "failures": {}
+    },
+    "jsDelivrRepeat": {
+      "host": "jsdelivr",
+      "ref": "65e7dd0572c752a8a6fb2527bba3212bb0c4e694",
+      "count": 10000,
+      "concurrency": 128,
+      "policy": "retry-transient",
+      "browser": "151.0.7922.34",
+      "firstPass": {
+        "seconds": 5.682899999856949,
+        "verified": 10000,
+        "transientStatusCounts": {}
+      },
+      "retries": 0,
+      "issued": 10000,
+      "verified": 10000,
+      "bytes": 36352000,
+      "seconds": 5.682899999856949,
+      "milestonesMs": {
+        "1": 140.59999990463257,
+        "100": 246.69999980926514,
+        "1000": 740.1999998092651,
+        "5000": 2962.0999999046326,
+        "10000": 5682.799999952316
+      },
+      "firstError": null,
+      "protocols": {
+        "h2": 135,
+        "h3": 9865
+      },
+      "statuses": {
+        "200": 10000
+      },
+      "headers": {
+        "alt-svc": {
+          "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400": 10000
+        },
+        "x-cache": {
+          "MISS, HIT": 10000
+        },
+        "x-jsd-version-type": {
+          "commit": 10000
+        },
+        "access-control-allow-origin": {
+          "*": 10000
+        }
+      },
+      "connections": 2,
+      "failures": {}
+    },
+    "githubRepeat": {
+      "host": "raw",
+      "ref": "65e7dd0572c752a8a6fb2527bba3212bb0c4e694",
+      "count": 10000,
+      "concurrency": 128,
+      "policy": "retry-transient",
+      "browser": "151.0.7922.34",
+      "firstPass": {
+        "seconds": 5.853099999904632,
+        "verified": 10000,
+        "transientStatusCounts": {}
+      },
+      "retries": 0,
+      "issued": 10000,
+      "verified": 10000,
+      "bytes": 36352000,
+      "seconds": 5.853099999904632,
+      "milestonesMs": {
+        "1": 104.29999995231628,
+        "100": 207.20000004768372,
+        "1000": 683.7000000476837,
+        "5000": 2940.7000000476837,
+        "10000": 5853.099999904633
+      },
+      "firstError": null,
+      "protocols": {
+        "h2": 10000
+      },
+      "statuses": {
+        "200": 10000
+      },
+      "headers": {
+        "x-cache": {
+          "HIT": 10000
+        },
+        "access-control-allow-origin": {
+          "*": 10000
+        }
+      },
+      "connections": 1,
+      "failures": {}
+    },
+    "originalRevisionProbe": {
+      "host": "jsdelivr",
+      "ref": "35247080588ec0d2380439d0055d664695073ee7",
+      "count": 10000,
+      "concurrency": 128,
+      "browser": "151.0.7922.34",
+      "issued": 695,
+      "verified": 567,
+      "bytes": 2050048,
+      "seconds": 5.106099999904632,
+      "milestonesMs": {
+        "1": 1084.3999998569489,
+        "100": 1966.7999999523163
+      },
+      "firstError": {
+        "path": "objects/ad/ad67f281762ff293b6b15d4b5ea49416.bin",
+        "message": "Error: HTTP 403 Package size exceeded the configured limit of 50 MB. Try https://github.com/sportdeath/graffiti-bucket-experiment-20261210/tree/35247080588ec0d2380439d0055d664695073ee7/objects/ad/ad67f281762ff293b6b15d4b5ea49416.bin instead."
+      },
+      "protocols": {
+        "h2": 124,
+        "h3": 453
+      },
+      "statuses": {
+        "200": 569,
+        "403": 8
+      },
+      "headers": {
+        "alt-svc": {
+          "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400": 577
+        },
+        "x-cache": {
+          "MISS, MISS": 577
+        },
+        "x-jsd-version-type": {
+          "commit": 569
+        },
+        "access-control-allow-origin": {
+          "*": 577
+        }
+      },
+      "connections": 2,
+      "failures": {
+        "net::ERR_ABORTED": 126
+      }
+    },
+    "firstLooseRevisionProbe": {
+      "host": "jsdelivr",
+      "ref": "65e7dd0572c752a8a6fb2527bba3212bb0c4e694",
+      "count": 10000,
+      "concurrency": 128,
+      "browser": "151.0.7922.34",
+      "issued": 387,
+      "verified": 259,
+      "bytes": 924160,
+      "seconds": 3.102600000143051,
+      "milestonesMs": {
+        "1": 567.7000000476837,
+        "100": 1345.5
+      },
+      "firstError": {
+        "path": "objects/ab/abe13d72a9eaebb86012d7342b10db56.bin",
+        "message": "Error: HTTP 404 Failed to fetch the requested commit 65e7dd0572c752a8a6fb2527bba3212bb0c4e694."
+      },
+      "protocols": {
+        "h2": 101,
+        "h3": 160
+      },
+      "statuses": {
+        "200": 259,
+        "404": 2
+      },
+      "headers": {
+        "alt-svc": {
+          "h3=\":443\";ma=86400,h3-29=\":443\";ma=86400,h3-27=\":443\";ma=86400": 261
+        },
+        "x-cache": {
+          "MISS, MISS": 261
+        },
+        "x-jsd-version-type": {
+          "commit": 259
+        },
+        "access-control-allow-origin": {
+          "*": 261
+        }
+      },
+      "connections": 2,
+      "failures": {
+        "net::ERR_ABORTED": 127
+      }
+    }
   }
 }
