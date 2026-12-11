@@ -97,6 +97,26 @@ The earlier 403 occurred at a revision whose files totaled 110.32 MB, including 
 
 [Individual checks, timings, and status codes](bench/combine-results.json)
 
+## How quickly does a deleted key disappear?
+
+Two synthetic keys were deleted together in a small branch. Before the deletion, signed-out Chromium read one key by branch name, by commit SHA, and in a combined response. The second key was left unread on jsDelivr. After the push, fresh browser contexts checked the same URLs at approximately 0, 20 and 65 seconds. Times are when our client received a response, measured from immediately after the push returned.
+
+| Read | First check after push | Check after 65 seconds |
+|---|---|---|
+| GitHub Contents API, previously read path on branch | 404 at 1.20 s | 404 |
+| jsDelivr branch URL, previously read path | 200 with deleted bytes | 200 with deleted bytes |
+| Same branch URL with browser fetch cache mode `no-cache` | 200 with deleted bytes | 200 with deleted bytes |
+| Previously fetched jsDelivr combine URL | 200 including deleted bytes | 200 including deleted bytes |
+| jsDelivr branch URL for the other, previously unread key | 404 at 1.70 s | 404 |
+| jsDelivr URL pinned to the commit before deletion | 200 with original bytes | 200 with original bytes |
+| jsDelivr URL pinned to the deletion commit | 404 at 2.13 s | 404 |
+
+GitHub's branch ref returned the deletion commit at 1.09 s. Its successful, untruncated tree contained only the surviving control file. jsDelivr served the updated control file at the new commit, confirming that revision was reachable. The GitHub ref response advertised a 60-second cache lifetime, so this single observation gives no universal propagation bound.
+
+The jsDelivr branch and combined responses advertised 12 hours of shared-cache freshness and seven days of browser-cache freshness. The old commit advertised one year and `immutable`. The 65-second check was the final observation. jsDelivr documents permanent storage for pinned files. For a fast deletion check, get the actor's current repository revision and confirm that the key is absent from its complete Git tree. Use jsDelivr to retrieve payloads by immutable revision. A CDN error while resolving a commit leaves the key's status unknown. [Caching documentation](https://github.com/jsdelivr/jsdelivr#caching) and [recorded responses](bench/deletion-visibility-results.json).
+
+The 50 MB package error can coexist with successful individual file reads at a much larger revision. The exact 2,048-byte file that previously returned a size-limit 403 later matched its original hash at the same 110.32 MB revision, while the revision's flat file listing returned the 50 MB error. Separate attempts to list the 36.35 MB revision timed out at 18 and 45 seconds. Our earlier browser run verified all 10,000 individual files at that smaller revision. A maintainer describes a file-by-file fetch path and a whole-package fallback. jsDelivr's public data API specifies a 50 MB limit for listing GitHub packages. [Maintainer explanation](https://github.com/jsdelivr/jsdelivr/issues/18294) and [data API restrictions](https://github.com/jsdelivr/data.jsdelivr.com#restrictions).
+
 ## What to borrow from Mavo
 
 [Mavo's GitHub backend](https://github.com/mavoweb/mavo/blob/main/src/backend.github.js) defaults to a serialized file per app and uses a raw GET with a timestamp for ordinary logged-out reads. It saves via the authenticated repository Contents API and supplies the existing file SHA on update. Its upload helper can return a Pages URL or fall back to a jsDelivr URL. Gathering records into one file is the useful precedent for small buckets. For content-addressed blocks, stable URLs preserve cache reuse. A fresh timestamp on every immutable read would discard that benefit.

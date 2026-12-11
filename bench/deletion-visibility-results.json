@@ -1,0 +1,533 @@
+{
+  "testDate": "2026-12-11",
+  "fixture": {
+    "branch": "deletion-test-47f492d9",
+    "old": "4787cb4cffafe3e86d7ea1fabbefed4cd040fbef",
+    "new": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+    "marker": "47f492d9",
+    "oldTree": "2e21be6f622d0e7cdffe9a04c75e1a47ac1cde05",
+    "newTree": "f94fdbd442c3f0ad51b3091056c5ef234f5cdf6f"
+  },
+  "secondsRelativeTo": "start of the browser measurement process immediately after git push returned",
+  "before": [
+    {
+      "round": 0,
+      "tag": "branchDefault",
+      "requestedAt": 0.481,
+      "receivedAt": 1.121,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "branchNoCache",
+      "requestedAt": 1.122,
+      "receivedAt": 1.242,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "0",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "oldPinned",
+      "requestedAt": 1.242,
+      "receivedAt": 1.79,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "4787cb4cffafe3e86d7ea1fabbefed4cd040fbef",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "bundle",
+      "requestedAt": 1.79,
+      "receivedAt": 2.3,
+      "status": 200,
+      "body": "warm-47f492d9\n\nbefore-47f492d9",
+      "headers": {
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "apiHead",
+      "requestedAt": 2.3,
+      "receivedAt": 2.605,
+      "status": 200,
+      "oid": "4787cb4cffafe3e86d7ea1fabbefed4cd040fbef",
+      "headers": {
+        "cache-control": "public, max-age=60, s-maxage=60",
+        "x-ratelimit-remaining": "59"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "apiFile",
+      "requestedAt": 2.605,
+      "receivedAt": 2.813,
+      "status": 200,
+      "sha": "0a33893e9405f2fd65cf9e8b014e89220fc17a08",
+      "headers": {
+        "cache-control": "public, max-age=60, s-maxage=60",
+        "x-ratelimit-remaining": "58"
+      }
+    }
+  ],
+  "after": [
+    {
+      "round": 0,
+      "tag": "branchDefault",
+      "requestedAt": 0.434,
+      "receivedAt": 0.666,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "22",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "branchNoCache",
+      "requestedAt": 0.666,
+      "receivedAt": 0.702,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "22",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "oldPinned",
+      "requestedAt": 0.702,
+      "receivedAt": 0.725,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "22",
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "4787cb4cffafe3e86d7ea1fabbefed4cd040fbef",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "bundle",
+      "requestedAt": 0.725,
+      "receivedAt": 0.761,
+      "status": 200,
+      "body": "warm-47f492d9\n\nbefore-47f492d9",
+      "headers": {
+        "age": "21",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "apiHead",
+      "requestedAt": 0.762,
+      "receivedAt": 1.088,
+      "status": 200,
+      "oid": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+      "headers": {
+        "cache-control": "public, max-age=60, s-maxage=60",
+        "x-ratelimit-remaining": "56"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "apiFile",
+      "requestedAt": 1.088,
+      "receivedAt": 1.199,
+      "status": 404,
+      "error": "Not Found",
+      "headers": {
+        "x-ratelimit-remaining": "55"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "previouslyUnread",
+      "requestedAt": 1.199,
+      "receivedAt": 1.704,
+      "status": 404,
+      "body": "Couldn't find the requested file /unread.txt in sportdeath/graffiti-bucket-experiment-20261210.",
+      "headers": {
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "newPinned",
+      "requestedAt": 1.704,
+      "receivedAt": 2.133,
+      "status": 404,
+      "body": "Couldn't find the requested file /warm.txt in sportdeath/graffiti-bucket-experiment-20261210.",
+      "headers": {
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "newPinnedControl",
+      "requestedAt": 2.133,
+      "receivedAt": 2.678,
+      "status": 200,
+      "body": "after-47f492d9",
+      "headers": {
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 0,
+      "tag": "apiTree",
+      "requestedAt": 2.678,
+      "receivedAt": 2.866,
+      "status": 200,
+      "sha": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+      "truncated": false,
+      "paths": [
+        "state.txt"
+      ],
+      "headers": {
+        "cache-control": "public, max-age=86400, s-maxage=86400",
+        "x-ratelimit-remaining": "54"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "branchDefault",
+      "requestedAt": 20.086,
+      "receivedAt": 20.185,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "42",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "branchNoCache",
+      "requestedAt": 20.185,
+      "receivedAt": 20.217,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "42",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "oldPinned",
+      "requestedAt": 20.217,
+      "receivedAt": 20.244,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "41",
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "4787cb4cffafe3e86d7ea1fabbefed4cd040fbef",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "bundle",
+      "requestedAt": 20.244,
+      "receivedAt": 20.274,
+      "status": 200,
+      "body": "warm-47f492d9\n\nbefore-47f492d9",
+      "headers": {
+        "age": "41",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "apiHead",
+      "requestedAt": 20.274,
+      "receivedAt": 20.486,
+      "status": 200,
+      "oid": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+      "headers": {
+        "cache-control": "public, max-age=60, s-maxage=60",
+        "x-ratelimit-remaining": "53"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "apiFile",
+      "requestedAt": 20.486,
+      "receivedAt": 20.529,
+      "status": 404,
+      "error": "Not Found",
+      "headers": {
+        "x-ratelimit-remaining": "52"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "previouslyUnread",
+      "requestedAt": 20.529,
+      "receivedAt": 20.568,
+      "status": 404,
+      "body": "Couldn't find the requested file /unread.txt in sportdeath/graffiti-bucket-experiment-20261210.",
+      "headers": {
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-cache": "MISS, HIT"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "newPinned",
+      "requestedAt": 20.568,
+      "receivedAt": 20.626,
+      "status": 404,
+      "body": "Couldn't find the requested file /warm.txt in sportdeath/graffiti-bucket-experiment-20261210.",
+      "headers": {
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-cache": "MISS, HIT"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "newPinnedControl",
+      "requestedAt": 20.626,
+      "receivedAt": 20.658,
+      "status": 200,
+      "body": "after-47f492d9",
+      "headers": {
+        "age": "18",
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 20,
+      "tag": "apiTree",
+      "requestedAt": 20.658,
+      "receivedAt": 20.697,
+      "status": 200,
+      "sha": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+      "truncated": false,
+      "paths": [
+        "state.txt"
+      ],
+      "headers": {
+        "cache-control": "public, max-age=86400, s-maxage=86400",
+        "x-ratelimit-remaining": "51"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "branchDefault",
+      "requestedAt": 65.1,
+      "receivedAt": 65.19,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "87",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "branchNoCache",
+      "requestedAt": 65.191,
+      "receivedAt": 65.212,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "87",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "deletion-test-47f492d9",
+        "x-jsd-version-type": "branch"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "oldPinned",
+      "requestedAt": 65.212,
+      "receivedAt": 65.242,
+      "status": 200,
+      "body": "warm-47f492d9",
+      "headers": {
+        "age": "86",
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "4787cb4cffafe3e86d7ea1fabbefed4cd040fbef",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "bundle",
+      "requestedAt": 65.242,
+      "receivedAt": 65.277,
+      "status": 200,
+      "body": "warm-47f492d9\n\nbefore-47f492d9",
+      "headers": {
+        "age": "86",
+        "cache-control": "public, max-age=604800, s-maxage=43200",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "apiHead",
+      "requestedAt": 65.277,
+      "receivedAt": 65.573,
+      "status": 200,
+      "oid": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+      "headers": {
+        "cache-control": "public, max-age=60, s-maxage=60",
+        "x-ratelimit-remaining": "57"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "apiFile",
+      "requestedAt": 65.573,
+      "receivedAt": 65.671,
+      "status": 404,
+      "error": "Not Found",
+      "headers": {
+        "x-ratelimit-remaining": "56"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "previouslyUnread",
+      "requestedAt": 65.671,
+      "receivedAt": 66.172,
+      "status": 404,
+      "body": "Couldn't find the requested file /unread.txt in sportdeath/graffiti-bucket-experiment-20261210.",
+      "headers": {
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "newPinned",
+      "requestedAt": 66.172,
+      "receivedAt": 66.621,
+      "status": 404,
+      "body": "Couldn't find the requested file /warm.txt in sportdeath/graffiti-bucket-experiment-20261210.",
+      "headers": {
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-cache": "MISS, MISS"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "newPinnedControl",
+      "requestedAt": 66.622,
+      "receivedAt": 66.657,
+      "status": 200,
+      "body": "after-47f492d9",
+      "headers": {
+        "age": "64",
+        "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
+        "x-cache": "MISS, MISS",
+        "x-jsd-version": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+        "x-jsd-version-type": "commit"
+      }
+    },
+    {
+      "round": 65,
+      "tag": "apiTree",
+      "requestedAt": 66.657,
+      "receivedAt": 66.822,
+      "status": 200,
+      "sha": "3ff786f1e98a2facb56c5c19617c33a419bf6fd3",
+      "truncated": false,
+      "paths": [
+        "state.txt"
+      ],
+      "headers": {
+        "cache-control": "public, max-age=86400, s-maxage=86400",
+        "x-ratelimit-remaining": "55"
+      }
+    }
+  ],
+  "packageSizeProbes": [
+    {
+      "test": "previouslyRejectedFile",
+      "url": "https://cdn.jsdelivr.net/gh/sportdeath/graffiti-bucket-experiment-20261210@35247080588ec0d2380439d0055d664695073ee7/objects/ad/ad67f281762ff293b6b15d4b5ea49416.bin",
+      "status": "200",
+      "curlExit": 0,
+      "byteLength": 2048,
+      "matchesOriginal": true
+    },
+    {
+      "test": "largeListing",
+      "url": "https://data.jsdelivr.com/v1/package/gh/sportdeath/graffiti-bucket-experiment-20261210@35247080588ec0d2380439d0055d664695073ee7/flat",
+      "status": "403",
+      "curlExit": 0,
+      "message": "Package size exceeded the configured limit of 50 MB."
+    },
+    {
+      "test": "smallListing",
+      "url": "https://data.jsdelivr.com/v1/package/gh/sportdeath/graffiti-bucket-experiment-20261210@65e7dd0572c752a8a6fb2527bba3212bb0c4e694/flat",
+      "status": "000",
+      "curlExit": 28,
+      "error": ""
+    },
+    {
+      "test": "smallListingRetry",
+      "url": "https://data.jsdelivr.com/v1/package/gh/sportdeath/graffiti-bucket-experiment-20261210@65e7dd0572c752a8a6fb2527bba3212bb0c4e694/flat",
+      "status": "000",
+      "curlExit": 28,
+      "error": "curl: (28) Operation timed out after 45005 milliseconds with 0 bytes received\n"
+    }
+  ]
+}
