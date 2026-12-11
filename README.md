@@ -80,6 +80,23 @@ Every jsDelivr response advertised HTTP/3 with an `Alt-Svc` header. Chromium neg
 
 The original repository revision included several extra copies of the data. During an initial trial jsDelivr returned HTTP 403 with a message identifying its 50 MB package limit, after 567 objects verified. We published a separate revision containing just the loose files and a README. An initial probe of that revision verified 259 objects before a transient HTTP 404 reported that the commit could not be fetched. The exact file subsequently returned HTTP 200. Those probes account for some previously accessed jsDelivr URLs. In the first complete run, 385 responses reported a hit at one cache layer and 9,615 reported misses at both. The harness stopped on 403/429. Its optional retry for transient errors was unused in the complete runs. The [raw measurements](bench/results.json) include both probes.
 
+## Combining reads from different repository owners
+
+In signed-out Chromium, one jsDelivr `/combine/` GET returned 16 package manifests from 16 distinct GitHub owners over HTTP/3. All 36,409 input bytes appeared in order with two extra newline bytes between files. The first combined read took 3.875 s after the individual controls had been fetched. In fresh browser contexts, repeating the same bundle took 88 ms and repeating the 16 individual reads concurrently took 161 ms. These are single trials with a reused set of files. A different selection or order produces a different bundle URL.
+
+| Cross-owner case | Observed result |
+|---|---|
+| Two raw binary objects | Both individual files were readable (512 and 648 bytes). The combined response returned HTTP 200 and 1,711 bytes. Neither original byte string survived. The output exactly matched decoding each file as UTF-8, replacing invalid sequences, inserting a blank line and re-encoding. |
+| A base64 Graffiti fixture and an unrelated owner's text file | Decoding the fixture from the combined response recovered all 512 bytes with the expected SHA-256. |
+| Two independently owned base64-armored certificate fixtures | Both decoded certificates matched their individual-byte hashes. |
+| One existing JavaScript file and one missing file | HTTP 404 for the combined request, with the missing path identified. The valid member's contents were absent. |
+
+Using the benchmark's full commit SHA and storage-key paths, one request verified 32 base64 objects from a small single-repository fixture at a URL length of 4,384 bytes. A 64-file URL was 8,736 bytes. Chromium reported a fetch error and an HTTP/3 request to the exact URL returned HTTP 414. For mixed-owner reads the URL-length budget depends on the actual repository names, revisions and paths. Single-line base64 records with independent digest checks allow a client to recover arbitrary bytes. Missing members require separate handling. jsDelivr restricts general-purpose file hosting and high-volume scraping of infrequently accessed content across repos. See the [service terms](https://www.jsdelivr.com/terms) and [combine documentation](https://www.jsdelivr.com/documentation).
+
+The earlier 403 occurred at a revision whose files totaled 110.32 MB, including 36.35 MB of individual objects, 36.53 MB in blocks, and a 36.53 MB snapshot. The server explicitly cited a 50 MB package limit on that request. The individual-file revision totaled 36.352 MB, including its README, and reused the same object subtree. The subsequent 404 said the CDN could not fetch the commit. The same URL later returned the correct 2,048 bytes. We could verify the bytes, but could not determine the internal cause of that transient response.
+
+[Individual checks, timings, and status codes](bench/combine-results.json)
+
 ## What to borrow from Mavo
 
 [Mavo's GitHub backend](https://github.com/mavoweb/mavo/blob/main/src/backend.github.js) defaults to a serialized file per app and uses a raw GET with a timestamp for ordinary logged-out reads. It saves via the authenticated repository Contents API and supplies the existing file SHA on update. Its upload helper can return a Pages URL or fall back to a jsDelivr URL. Gathering records into one file is the useful precedent for small buckets. For content-addressed blocks, stable URLs preserve cache reuse. A fresh timestamp on every immutable read would discard that benefit.

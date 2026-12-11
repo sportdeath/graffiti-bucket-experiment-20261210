@@ -101,3 +101,14 @@ node cdn-compare.mjs "$ORACLE" jsdelivr "$REF" 10000 128 retry-transient
 ```
 
 The first file is checked before the remaining requests begin. The reader hashes each value and records completion milestones. By default it stops on the first failure. With `retry-transient`, isolated HTTP 404 and server-error responses are recorded for one retry after the first pass. HTTP 403 or 429 cancels the query in either mode.
+
+## Cross-owner combined reads
+
+`combine-probe.mjs` reads each control as bytes and tests the corresponding jsDelivr combine URL in signed-out Chromium. `combine-scale.mjs` compares the same 16-owner bundle to concurrent individual reads, then tests URL lengths with the small base64 fixture. Both scripts read public files. The second script uses the oracle generated above.
+
+```sh
+node combine-probe.mjs > "$WORK/combine-verified.jsonl"
+node combine-scale.mjs "$ORACLE" "$WORK/combine-verified.jsonl"
+```
+
+The [recorded results](combine-results.json) include a direct HTTP/3 check of the URL for which Chromium surfaced a generic fetch error.
